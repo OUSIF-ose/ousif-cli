@@ -1,31 +1,56 @@
 # ousif-cli
 
-> OUSIF CLI tool: scaffolding, local debug, device simulator and deployment.
+> OUSIF CLI：设备接入、协议验证与一致性自检命令行工具。
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-## About OUSIF
+## 关于 OUSIF
 
-OUSIF (Open Unmanned Systems Interconnection Framework) is an open interconnection standard and connector hub for UAVs, UGVs, robots, USVs and urban infrastructure.
+OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
 
-- International main site (GitHub): https://github.com/OUSIF-ose
-- China mirror (Gitee): https://gitee.com/calvinusys
+- GitHub: https://github.com/OUSIF-ose ｜ Gitee: https://gitee.com/calvinusys
+- 运行参考站点：https://152.136.39.242/ousif/
+- 交流与调研演示：http://43.136.64.97/
 
-> Repositories are hosted under the `OUSIF-ose` organization. Gitee mirrors remain under `calvinusys` pending a Gitee organization.
+## 本仓库定位
 
-## Role in the project group
-
-| Item | Value |
+| 项目 | 内容 |
 |---|---|
-| Layer | Tooling |
-| Language / format | Go |
-| Owner SIG | Tooling SIG |
-| License | Apache-2.0 |
+| 层级 | 开发者工具 / CLI |
+| 责任 SIG | Adapter SIG / Docs SIG |
+| 许可 | Apache-2.0 |
+| 成熟度 | 参考 CLI 可运行；与站点工具包并行演进 |
 
-## Contributing
+## 与站点工具的对应
 
-Contributions follow the CLA/DCO dual-track agreement. Code must pass unit tests, static analysis and security scanning before merge. Keep the GitHub and Gitee versions aligned through the mirror workflow.
+站点适配器中心提供「下载接入工具包」：https://152.136.39.242/ousif/ousif-adapter-kit.zip ，内含设备代理、三个可运行桥（HTTP JSON / MQTT 5 / Modbus TCP 只读）、SQLite 收发账本与接入说明。设备代理启动方式：
 
-## License
+```bash
+node --env-file=.env.protocol scripts/http-json-bridge.mjs
+# 或
+node --env-file=.env.protocol scripts/mqtt-bridge.mjs
+# Modbus 只读
+node --env-file=.env.protocol scripts/modbus-tcp-bridge.mjs
+```
 
-See [LICENSE](LICENSE). Apache-2.0.
+设备令牌仅在创建时展示一次；通过请求头传递，不放入 URL。命令两阶段回执必须区分受理与完成。
+
+## 本地自检
+
+```bash
+cd ousif-connector-core/phase1
+python conformance.py
+python cli.py run
+```
+
+## 协议口径（V1.0 草案）
+
+物模型三要素、能力分级 L1–L5（V1.0 到 L4）、六级 Topic 七通道、18 位设备编码。详见 `ousif-protocol-spec`。
+
+## 参与共建
+
+CLA/DCO 双轨；共建任务见 https://152.136.39.242/ousif/#adapters 。GitHub/Gitee 通过镜像工作流对齐。
+
+## 许可
+
+Apache-2.0，见 [LICENSE](LICENSE)。
