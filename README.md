@@ -23,7 +23,7 @@ OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备�
 
 ## 与站点工具的对应
 
-站点适配器中心提供「下载接入工具包」：https://152.136.39.242/ousif/ousif-adapter-kit.zip ，内含设备代理、三个可运行桥（HTTP JSON / MQTT 5 / Modbus TCP 只读）、SQLite 收发账本与接入说明。设备代理启动方式：
+GitHub Releases 提供「接入工具包下载」（ousif-cli）：https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip ，内含设备代理、三个可运行桥（HTTP JSON / MQTT 5 / Modbus TCP 只读）、SQLite 收发账本与接入说明。设备代理启动方式：
 
 ```bash
 node --env-file=.env.protocol scripts/http-json-bridge.mjs
