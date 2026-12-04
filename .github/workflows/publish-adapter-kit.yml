@@ -1,0 +1,35 @@
+name: Publish adapter kit
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - '.github/workflows/publish-adapter-kit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download adapter kit from live console
+        run: curl -fsSL --retry 2 "https://152.136.39.242/ousif/ousif-adapter-kit.zip" -o ousif-adapter-kit.zip
+
+      - name: Verify archive
+        run: unzip -tq ousif-adapter-kit.zip
+
+      - name: Publish GitHub release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: adapter-kit-v0.6.0
+        run: |
+          set -euo pipefail
+          TITLE="OUSIF Adapter Kit v0.6.0"
+          NOTES="OUSIF 适配器接入工具包：设备代理、HTTP JSON / MQTT 5 / Modbus TCP 只读桥、接口说明与 OpenAPI。源自运行控制台 v0.6.0。"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" ousif-adapter-kit.zip --clobber
+          else
+            gh release create "$TAG" ousif-adapter-kit.zip --title "$TITLE" --notes "$NOTES"
+          fi
