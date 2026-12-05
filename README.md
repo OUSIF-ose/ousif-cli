@@ -45,7 +45,7 @@ python cli.py run
 
 ## 协议口径（V1.0 草案）
 
-物模型三要素、能力分级 L1–L5（V1.0 到 L4）、六级 Topic 七通道、18 位设备编码。详见 `ousif-protocol-spec`。
+功能簇由命令、属性、事件三要素组成；能力 Level 1–3、数据保护 L0–L3 与一致性认证 L1–L4 分别声明。南向目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`；18 位编码（2+4+12）是待标准会议共识的内部互联标识，厂商 SN 与法定识别码作为受控别名／引用。详见 `ousif-protocol-spec`。
 
 ## 参与共建
 
@@ -65,6 +65,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 **Adapter kit:** GitHub Releases provides [ousif-adapter-kit-v0.6.0](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip) with a device agent, three runnable bridges (HTTP JSON, MQTT 5, read-only Modbus TCP), a SQLite send/receive ledger and onboarding instructions.
 **Run bridges:** `node --env-file=.env.protocol scripts/http-json-bridge.mjs`, `scripts/mqtt-bridge.mjs`, or `scripts/modbus-tcp-bridge.mjs`. Device tokens are shown once, passed in headers (never in URLs), and two-phase receipts must distinguish acceptance from completion.
 **Local self-check:** `cd ousif-connector-core/phase1 && python conformance.py && python cli.py run`.
+**Protocol baseline (revised blueprint):** capability clusters comprise commands, attributes and events; capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. The target southbound topic is `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`. The 18-character code (2+4+12) is a candidate internal interconnection identifier subject to standards-meeting consensus; vendor serial numbers and statutory identifiers remain controlled aliases or references. See `ousif-protocol-spec`.
 **Contribution tasks:** [site adapter board](https://152.136.39.242/ousif/#adapters).
 
 **Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
