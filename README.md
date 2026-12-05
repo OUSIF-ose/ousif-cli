@@ -54,3 +54,21 @@ CLA/DCO 双轨；共建任务见 https://152.136.39.242/ousif/#adapters 。GitHu
 ## 许可
 
 Apache-2.0，见 [LICENSE](LICENSE)。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF CLI: device onboarding, protocol validation and conformance self-check command-line tooling.
+
+**Adapter kit:** GitHub Releases provides [ousif-adapter-kit-v0.6.0](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip) with a device agent, three runnable bridges (HTTP JSON, MQTT 5, read-only Modbus TCP), a SQLite send/receive ledger and onboarding instructions.
+**Run bridges:** `node --env-file=.env.protocol scripts/http-json-bridge.mjs`, `scripts/mqtt-bridge.mjs`, or `scripts/modbus-tcp-bridge.mjs`. Device tokens are shown once, passed in headers (never in URLs), and two-phase receipts must distinguish acceptance from completion.
+**Local self-check:** `cd ousif-connector-core/phase1 && python conformance.py && python cli.py run`.
+**Contribution tasks:** [site adapter board](https://152.136.39.242/ousif/#adapters).
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
